@@ -1,0 +1,69 @@
+== GET /health
+{
+    "status": "ok",
+    "documents": 5,
+    "chunks": 7
+}
+
+== POST /ask  (Arabic)
+{
+    "question": "ما هي مواعيد عمل العيادة؟",
+    "answer": "عيادة النيل للرعاية الصحية تعمل من الأحد إلى الخميس، من الساعة التاسعة صباحًا حتى الخامسة مساءً. العيادة مغلقة يوم الجمعة والسبت وجميع الأعياد الرسمية.",
+    "answer_found": true,
+    "mode": "extractive",
+    "citations": [
+        {
+            "doc_id": "appointments_ar",
+            "title": "مواعيد العيادة وسياسة الحجز",
+            "chunk_id": 0,
+            "score": 3.2437,
+            "snippet": "عيادة النيل للرعاية الصحية تعمل من الأحد إلى الخميس، من الساعة التاسعة صباحًا حتى الخامسة مساءً. العيادة مغلقة يوم الجمعة والسبت وجميع الأعياد الرسمية.  الحجز يكون عن طريق الاتصال برقم الاستقبال أو من خلال بوابة المريض على الموقع. يتم تأكيد الموعد برسالة نصية تحتوي على اسم الطبيب"
+        },
+        {
+            "doc_id": "insurance_ar",
+            "title": "التأمين وطرق الدفع",
+            "chunk_id": 0,
+            "score": 1.6038,
+            "snippet": "تقبل العيادة التأمين الطبي من شركات التعاونية والمصرية للتأمين وميدنت، بشرط تقديم بطاقة التأمين سارية وإثبات الهوية قبل الكشف.  المريض يتحمل نسبة المشاركة المقررة في وثيقة التأمين، وهي عادة عشرين بالمئة من قيمة الكشف والتحاليل. باقي المبلغ ترسله العيادة إلى شركة التأمين مباشرة."
+        }
+    ],
+    "latency_ms": 0.52,
+    "notice": null
+}
+
+== POST /ask  (English)
+{
+    "question": "How long are medical records kept?",
+    "answer": "Medical records are kept for five years from the last visit, as required for adult patients.",
+    "answer_found": true,
+    "mode": "extractive",
+    "citations": [
+        {
+            "doc_id": "records_en",
+            "title": "Medical Records and Lab Results",
+            "chunk_id": 0,
+            "score": 5.8021,
+            "snippet": "Lab results are released to the patient portal within 48 hours of sample collection. The clinic sends an SMS when a result is ready; results are never sent as attachments in ordinary email.  Medical records are kept for five years from the last visit, as required for adult patien"
+        },
+        {
+            "doc_id": "appointments_en",
+            "title": "Clinic Hours and Booking Policy",
+            "chunk_id": 0,
+            "score": 1.5677,
+            "snippet": "Nile Care Clinic is open Sunday to Thursday, from 9:00 AM to 5:00 PM. The clinic is closed on Friday, Saturday and all public holidays.  Appointments are booked by calling reception or through the patient portal. Every booking is confirmed by an SMS message that includes the doct"
+        }
+    ],
+    "latency_ms": 0.32,
+    "notice": null
+}
+
+== POST /ask  (question the corpus cannot answer)
+{
+    "question": "ما هي أسعار تذاكر الطيران إلى طوكيو؟",
+    "answer": "لا تحتوي المستندات المفهرسة على إجابة لهذا السؤال.",
+    "answer_found": false,
+    "mode": "extractive",
+    "citations": [],
+    "latency_ms": 0.13,
+    "notice": null
+}
